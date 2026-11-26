@@ -1,1 +1,274 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>index.html</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080808;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #b6ff00;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #b6ff00;
+}
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    background:
+    linear-gradient(90deg, #080808 20%, transparent),
+    url('https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1800')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    line-height: .95;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #b6ff00;
+}
+
+.hero p {
+    color: #ccc;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 30px;
+    background: #b6ff00;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product {
+    background: #151515;
+    padding-bottom: 20px;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+}
+
+.product img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.product h3 {
+    padding: 15px 15px 5px;
+}
+
+.product p {
+    color: #aaa;
+    padding: 5px 15px;
+}
+
+.price {
+    color: #b6ff00 !important;
+    font-weight: bold;
+}
+
+.product button {
+    margin: 15px;
+    padding: 12px 20px;
+    border: 0;
+    background: #b6ff00;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.about {
+    background: #151515;
+    text-align: center;
+}
+
+.about p {
+    max-width: 650px;
+    margin: auto;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 35px;
+    text-align: center;
+    color: #777;
+    border-top: 1px solid #222;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AURA<span>_</span>JACKET</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#shop">SHOP</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>DEFINE<br>YOUR <span>AURA.</span></h1>
+        <p>
+            Non seguire le tendenze. Creane di nuove.
+            Scopri la nuova collezione AURA_JACKET.
+        </p>
+        <a href="#shop" class="btn">SCOPRI LA COLLEZIONE ↗</a>
+    </div>
+</section>
+
+<section id="shop">
+    <h2 class="section-title">LATEST COLLECTION.</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600" alt="Giacca nera">
+            <h3>SHADOW JACKET</h3>
+            <p>Urban Collection</p>
+            <p class="price">€129,90</p>
+            <button onclick="addCart('SHADOW JACKET')">AGGIUNGI AL CARRELLO</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600" alt="Giacca fashion">
+            <h3>ESSENTIAL JACKET</h3>
+            <p>Essential Collection</p>
+            <p class="price">€99,90</p>
+            <button onclick="addCart('ESSENTIAL JACKET')">AGGIUNGI AL CARRELLO</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1544923246-77307dd654cb?w=600" alt="Giacca streetwear">
+            <h3>FUTURE JACKET</h3>
+            <p>Future Collection</p>
+            <p class="price">€149,90</p>
+            <button onclick="addCart('FUTURE JACKET')">AGGIUNGI AL CARRELLO</button>
+        </div>
+
+    </div>
+    <p id="cart" style="margin-top:25px;color:#b6ff00">
+        Carrello: 0 prodotti
+    </p>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">MORE THAN A JACKET.</h2>
+    <p>
+        AURA_JACKET nasce per chi vuole distinguersi.
+        Un brand che unisce design, personalità e streetwear.
+        Il tuo stile. La tua identità. La tua Aura.
+    </p>
+</section>
+</main>
+
+<footer>
+    <div class="logo">AURA<span>_</span>JACKET</div>
+    <p>© 2026 AURA_JACKET - ALL RIGHTS RESERVED</p>
+</footer>
+
+<script>
+let count = 0;
+
+function addCart(product) {
+    count++;
+    document.getElementById("cart").textContent =
+        "Carrello: " + count + " prodotti";
+
+    alert(product + " aggiunta al carrello!");
+}
+</script>
+
+</body>
+</html>
